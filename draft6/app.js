@@ -765,7 +765,7 @@
     const sim = s.similarity, ans = s.answers, B = s.balance, F = s.forecast;
     const linkLabels = s.labels['link is hostile (attack or criticism)'];
     const bar = (name, value, max, cls, text) => '<span>' + name + '</span><span class="track"><i class="' + (cls || '') + '" style="width:' + (100 * Math.max(0, value) / max).toFixed(1) + '%"></i></span><b>' + text + '</b>';
-    const so = (text) => '<p class="so">' + text + '</p>';
+    const so = (text) => '<p>' + text + '</p>';
     const pval = (p) => (p < 0.001 ? 'p < 0.001' : 'p = ' + p.toFixed(3));
     const ci = (lo, hi, d) => '95% CI ' + lo.toFixed(d === undefined ? 2 : d) + ' to ' + hi.toFixed(d === undefined ? 2 : d);
     const mapAll = () => fitCamera(all(), { trim: 0.01 });
@@ -821,7 +821,7 @@
         '<p>The dataset already comes with a label that says if a post is negative, so we could have counted those. The problem is that a negative post is often not against the community that it links to.</p>' +
         (calmEx ? '<p>For example, ' + r(calmEx.a) + ' sent ' + calmEx.hl + ' negative links to ' + r(calmEx.b) + '. The LLM found that none of them is hostile, because the negative tone comes from the stories that people write there.</p>' : '') +
         '<div class="bars"><span class="head">Negative links that are really hostile</span>' + bar('in conflicts', s.hostile.conflict, 1, 'hot', pct(s.hostile.conflict)) + bar('in calm pairs', s.hostile.calm, 1, 'calm', pct(s.hostile.calm)) + '</div>' +
-        so('In calm pairs only ' + pct(s.hostile.calm) + ' of the negative links are hostile. If we counted all negative links, many of these pairs would look like conflicts when they are not.'),
+        so('So if we counted all negative links, many calm pairs would look like conflicts when they are not.'),
       camera: mapAll, layout: PLANE, base: { dots: 0.1 }, pairs: confCalmPlot,
       overlay(a) { drawLegend([{ color: C.hot, label: 'conflict' }, { color: C.calm, label: 'calm pair' }], a); } });
 
@@ -939,7 +939,7 @@
         '<p>Here each dot is a sender, placed by how many conflicts it starts. Both axes are logarithmic, and on these axes the dots fall almost on a straight line. This is the shape of a power law. We find the same shape in the size of cities or in the number of followers on social networks, where most are small and a few are huge.</p>' +
         '<p>Half of the senders start ' + (TL.median <= 1 ? 'only one conflict' : TL.median + ' conflicts or fewer') + '. At the other end, ' + r(senderList[0]) + ' starts ' + TL.max + ' on its own, and the top 10% of senders start <span class="num hot">' + pct(TL.top_share) + '</span> of all conflicts.</p>' +
         '<p>We fitted a power law to check it, and its exponent is ' + PW.alpha.toFixed(1) + ' (the grey line). It describes the data better than an exponential, where senders with many conflicts would almost never happen (p = ' + PW.p_exponential.toFixed(2) + '). However, the largest senders fall below the line, and with only ' + PW.senders + ' senders we cannot tell a power law apart from other shapes with a long tail, like a lognormal. So we say that the data is close to a power law, and we do not claim more.</p>' +
-        so('So a normal sender has one target, and a few communities attack almost everyone. With a tail like this the average, ' + TL.mean.toFixed(1) + ' conflicts per sender, depends on a few extreme senders, and the median is a better summary.'),
+        so('With a tail like this the average, ' + TL.mean.toFixed(1) + ' conflicts per sender, depends on a few extreme senders, and the median is a better summary.'),
       duration: 2400, camera: mapAll, base: { dots: 0.2 }, pairs: () => false,
       overlay: units({
         padL: 60, padB: 40,
@@ -967,7 +967,7 @@
         '<p>If hostility depends on the sender, we should be able to guess how hostile a pair is just by knowing who sends. We tried it on the ' + fmt(R2.pairs) + ' pairs with at least 10 links. We predicted the share of hostile links of each pair knowing only the sender, only the target, or both, and we always tested on pairs that the model had not seen.</p>' +
         '<div class="bars"><span class="head">How much of the difference between pairs each one explains (R²)</span>' +
         bar('sender only', R2.sender, 1, 'hot', pct(R2.sender)) + bar('target only', R2.target, 1, '', pct(R2.target)) + bar('both', R2['sender and target'], 1, '', pct(R2['sender and target'])) + '</div>' +
-        so('The sender alone explains ' + pct(R2.sender) + ', which is ' + (R2.sender / Math.max(R2.target, 0.001)).toFixed(1) + ' times more than the target. Adding the target to the sender changes almost nothing. So how hostile a pair is depends mostly on the community that sends the links.'),
+        so('The sender alone explains ' + (R2.sender / Math.max(R2.target, 0.001)).toFixed(1) + ' times more than the target, and adding the target to the sender changes almost nothing. So how hostile a pair is depends mostly on the community that sends the links.'),
       camera: mapAll, base: { dots: 0.5, regions: 0.35 },
       pairs: (p) => (p.conflict ? (isAgg[p.a] ? [C.hot, 0.5] : [C.ink2, 0.5]) : false),
       overlay(a) { aggDots(a); } });
@@ -982,7 +982,7 @@
         '<p>Do aggressive communities have something else in common? We take all the pairs that we can make with the ' + sim.aggressive + ' aggressive communities and we measure how similar they are. Then we compare them with random groups of communities that are equally active, which are the rings on the map.</p>' +
         '<p>Aggressive communities share more users. Their social similarity is <span class="num hot">' + dec(AP.social.observed) + '</span>, and for the random groups it is ' + dec(AP.social.random) + '. They also write more alike, with a style similarity of ' + dec(AP.style.observed) + ' compared to ' + dec(AP.style.random) + '.</p>' +
         '<p>We drew 1,000 random groups and none of them reached these values. This means that a similarity like this would be very unlikely if being aggressive had nothing to do with it, with a probability below 1 in 1,000. So it is not something that any group of active communities has.</p>' +
-        so('So aggressive communities have users in common and write in a similar way. The hostility on Reddit comes from a group of communities that are related to each other.') +
+        so('This tells us that the hostility on Reddit comes from a group of communities that are related to each other.') +
         '<div class="step-actions"><button type="button" class="step-btn" data-redraw-random="1">↻ Draw another random group</button></div>',
       camera: mapAll, base: { dots: 0.4, regions: 0.35 }, pairs: () => false,
       enter() { drawRandom(); },
@@ -1043,7 +1043,7 @@
         '<p>However, this comparison is too easy, because it lets a conflict appear between communities that never link to each other. So we ran a stricter one, where conflicts can only move between pairs that already link. It expects ' + SN.linked_mean.toFixed(0) + ' triangles, and the p-value goes up to ' + SN.linked_p.toFixed(2) + '.</p>' +
         so(strictClear
           ? 'So communities share targets more often than by chance, also when we take into account who links to whom.'
-          : 'So we cannot say that communities share targets more than by chance. There are more triangles than in the first comparison, but the stricter one is not conclusive, and the first one does not hold after we correct for multiple tests. We keep it as a tendency.'),
+          : 'So we cannot say that communities share targets more than by chance. The first comparison also stops being significant when we correct for multiple tests, so we keep this result as a tendency.'),
       duration: 2400, camera: mapAll, base: { dots: 0.15 }, pairs: () => null,
       overlay: units({
         padL: 10, padB: 40,
