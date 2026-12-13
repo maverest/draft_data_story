@@ -821,7 +821,7 @@
         '<p>The dataset already comes with a label that says if a post is negative, so we could have counted those. The problem is that a negative post is often not against the community that it links to.</p>' +
         (calmEx ? '<p>For example, ' + r(calmEx.a) + ' sent ' + calmEx.hl + ' negative links to ' + r(calmEx.b) + '. The LLM found that none of them is hostile, because the negative tone comes from the stories that people write there.</p>' : '') +
         '<div class="bars"><span class="head">Negative links that are really hostile</span>' + bar('in conflicts', s.hostile.conflict, 1, 'hot', pct(s.hostile.conflict)) + bar('in calm pairs', s.hostile.calm, 1, 'calm', pct(s.hostile.calm)) + '</div>' +
-        so('So if we counted all negative links, many calm pairs would look like conflicts when they are not.'),
+        so('If we counted all negative links, many calm pairs would look like conflicts when they are not.'),
       camera: mapAll, layout: PLANE, base: { dots: 0.1 }, pairs: confCalmPlot,
       overlay(a) { drawLegend([{ color: C.hot, label: 'conflict' }, { color: C.calm, label: 'calm pair' }], a); } });
 
@@ -883,7 +883,7 @@
         '<p>Here every pair is placed by its social similarity, with conflicts in the top row and calm pairs in the bottom row. On average the similarity of a conflict is <span class="num hot">' + dec(sim.social.conflict) + '</span>. For calm pairs it is ' + dec(sim.social.calm) + '.</p>' +
         '<p>We see the same in how they write. The style similarity is ' + dec(sim.style.conflict) + ' for conflicts and ' + dec(sim.style.calm) + ' for calm pairs.</p>' +
         '<p>One thing could explain this gap by itself. The communities that start conflicts are much more active than the rest, and a very active community links to many others that are far from it. So we controlled for activity, which means that we compared conflicts and calm pairs with the same number of links on both sides' + fn(4) + '. The gap is still there, at ' + m2.estimate.toFixed(2) + ', and its 95% interval goes from ' + m2.low.toFixed(2) + ' to ' + m2.high.toFixed(2) + '.</p>' +
-        so('So the idea that rivals are similar does not hold on Reddit. In fact we find the opposite, and most conflicts happen between communities that have very few users in common.'),
+        so('This means that the idea that rivals are similar does not hold on Reddit. In fact we find the opposite, and most conflicts happen between communities that have very few users in common.'),
       camera: mapAll, layout: SIM, base: { dots: 0.1 }, pairs: (p) => (p.conflict ? [C.hot, 0.88] : [C.calm, 0.22]) });
 
     const hasConf = new Set(PAIRS.filter((p) => p.conflict).map((p) => p.a)), hasCalm = new Set(PAIRS.filter((p) => !p.conflict).map((p) => p.a));
@@ -897,7 +897,7 @@
         '<p>The comparison of the previous step has a problem. Conflicts and calm pairs are not sent by the same communities. Most conflicts come from a few communities such as ' + r(topSender) + ', and these communities have few users in common with anybody. So their conflicts would look distant even if they picked their targets at random.</p>' +
         '<p>A fairer test is to look inside one sender. If a community really fights with the ones that are far from it, its targets in conflicts should be farther than its targets in calm pairs. ' + W.senders + ' senders have both kinds, so we can check. For them the two are almost the same. The similarity is ' + dec(W.social.conflict) + ' with the targets of their conflicts and ' + dec(W.social.calm) + ' with the targets of their calm pairs.</p>' +
         '<p>We can do the same for all senders at once with a regression that only compares pairs of the same sender' + fn(4) + '. The gap then goes from ' + m2.estimate.toFixed(2) + ' to ' + m4.estimate.toFixed(2) + '.</p>' +
-        so('So a community is not much farther from its enemies than from the others that it links to. Conflicts look distant mainly because the communities that start them are far from everybody, and this is why we now look at the senders.'),
+        so('In other words, a community is not much farther from its enemies than from the others that it links to. Conflicts look distant mainly because the communities that start them are far from everybody, and this is why we now look at the senders.'),
       camera: mapAll, layout: SIM, base: { dots: 0.1 }, means: () => withinMeans,
       pairs: (p) => (sameSender(p) ? [p.conflict ? C.hot : C.calm, p.conflict ? 0.92 : 0.55] : [C.neutral, 0.08]) });
 
@@ -911,7 +911,7 @@
         '<p>Some communities are created by the members of another one to make fun of it, and we call them parodies. ' + r(parodyEx.a) + ' and ' + r(parodyEx.b) + ' are an example.</p>' +
         '<p>For parodies the result is reversed. Their conflicts, in amber, are with communities that share more users with them than their calm pairs do. The average similarity is ' + dec(parodyRow['raw mean similarity, conflicts']) + ' for their conflicts and ' + dec(parodyRow['raw mean similarity, calm pairs']) + ' for their calm pairs.</p>' +
         '<p>We are careful with this result, because there are few parodies. The difference from regular senders has a p-value of ' + parodyTerm.p.toFixed(2) + (parodyTest && !parodyTest.survives ? ', and it is no longer significant once we correct for the number of tests that we ran' : '') + '.</p>' +
-        so('So for parodies the similar rival may exist, but we only take it as a hint. A parody is also a special case, because it attacks the community that it comes from.'),
+        so('For parodies the similar rival may exist, but we only take it as a hint. A parody is also a special case, because it attacks the community that it comes from.'),
       camera: mapAll, layout: SIM, base: { dots: 0.1 },
       pairs: (p) => (isParody(p) ? [p.conflict ? C.flag : C.calm, p.conflict ? 0.95 : 0.6] : [C.neutral, 0.08]),
       means: () => [[parodyRow['raw mean similarity, conflicts'], 0, 'parody senders'], [parodyRow['raw mean similarity, calm pairs'], 1, 'parody senders']] });
@@ -926,7 +926,7 @@
       html: '<h2>A small group starts most conflicts</h2>' +
         '<p>We can use the same rule for a whole community, with all the links that it sends to anyone. When a community is clearly above the normal share with everybody, we call it <span class="hot">aggressive</span>. There are <span class="num hot">' + sim.aggressive + '</span> of them, in red on the map.</p>' +
         '<p>They are only ' + pct(sim.aggressive / sim.senders) + ' of the communities, but they send ' + pct(byAgg / CONF.length) + ' of the conflicts. The red arrows are theirs, and the grey ones come from other senders.</p>' +
-        so('So in most conflicts the sender is hostile to many communities, and this target is just one of them.'),
+        so('This changes how we read a conflict. In most of them the sender is hostile to many communities, and this target is just one of them.'),
       camera: mapAll, base: { dots: 0.5, regions: 0.35 },
       pairs: (p) => (p.conflict ? (isAgg[p.a] ? [C.hot, 0.78] : [C.ink2, 0.82]) : false),
       overlay(a) { aggDots(a); drawLegend([{ color: C.hot, label: 'aggressive community' }, { kind: 'line', color: C.ink2, label: 'conflict from another sender' }], a); } });
@@ -1001,7 +1001,7 @@
       html: '<h2>The targets are the big hubs</h2>' +
         '<p>Now we look at who receives the conflicts. The size of each dot shows its PageRank, which is high when a community gets links from many important communities. Senders are in red and targets in dark.</p>' +
         '<p>The typical sender is at the ' + ordinal(Math.round(100 * CT.conflicts['PageRank percentile, sender'])) + ' percentile of PageRank, and the typical target at the ' + ordinal(Math.round(100 * CT.conflicts['PageRank percentile, target'])) + '. In <span class="num hot">' + pct(CT.conflicts['target more central than sender']) + '</span> of conflicts the target is more central than the sender. For calm pairs this happens in ' + pct(CT['calm pairs']['target more central than sender']) + '.</p>' +
-        so('So conflicts go from the edge of Reddit towards its centre. Our sender ' + r(elsIdx) + ' is at the ' + prPct(elsIdx) + ' percentile. Its targets ' + r(libIdx) + ' and ' + r(IDX.worldnews) + ' are at the ' + prPct(libIdx) + ' and the ' + prPct(IDX.worldnews) + '.'),
+        so('Conflicts therefore go from the edge of Reddit towards its centre. Our sender ' + r(elsIdx) + ' is at the ' + prPct(elsIdx) + ' percentile. Its targets ' + r(libIdx) + ' and ' + r(IDX.worldnews) + ' are at the ' + prPct(libIdx) + ' and the ' + prPct(IDX.worldnews) + '.'),
       camera: mapAll, base: { dots: 0 }, pairs: (p) => (p.conflict ? [C.hot, 0.20] : false),
       overlay(a) {
         dots(range(NN).filter((i) => !targetSet.has(i) && !senderSet.has(i)), C.neutral, a * 0.25, 0.6);
@@ -1024,7 +1024,7 @@
       html: '<h2>Different senders pick the same targets</h2>' +
         '<p>If senders go for the hubs, some of them should end up attacking the same one. To see this we look for triangles, which are three communities where every pair is in conflict. We find <span class="num hot">' + s.conflict_triangles + '</span>, filled in red.</p>' +
         '<p>In ' + (s.conflict_triangles - threeWay.length) + ' of them, two communities attack the same third one, and one of the two also attacks the other.' + (hasExTri ? ' An example is ' + r(elsIdx) + ' and ' + r(IDX.the_donald) + ', which both attack ' + r(IDX.worldnews) + '.' : '') + ' Only ' + threeWay.length + ' triangles are fights where all three attack, in amber.</p>' +
-        so('So a triangle is usually two rivals with a target in common, and that target is often a hub.'),
+        so('A triangle is therefore usually two rivals with a target in common, and that target is often a hub.'),
       camera: mapAll, base: { dots: 0.5 },
       pairs: (p) => (p.conflict ? (inTriangle.has(p.a * 1e5 + p.b) ? [C.hot, 0.9] : null) : false),
       overlay(a) {
@@ -1043,7 +1043,7 @@
         '<p>However, this comparison is too easy, because it lets a conflict appear between communities that never link to each other. So we ran a stricter one, where conflicts can only move between pairs that already link. It expects ' + SN.linked_mean.toFixed(0) + ' triangles, and the p-value goes up to ' + SN.linked_p.toFixed(2) + '.</p>' +
         so(strictClear
           ? 'So communities share targets more often than by chance, also when we take into account who links to whom.'
-          : 'So we cannot say that communities share targets more than by chance. The first comparison also stops being significant when we correct for multiple tests, so we keep this result as a tendency.'),
+          : 'For this reason we cannot say that communities share targets more than by chance. The first comparison also stops being significant when we correct for multiple tests, so we keep this result as a tendency.'),
       duration: 2400, camera: mapAll, base: { dots: 0.15 }, pairs: () => null,
       overlay: units({
         padL: 10, padB: 40,
@@ -1097,7 +1097,7 @@
         '<div class="bars"><span class="head">Targets that sent at least one hostile link back</span>' + bar('conflicts', ans.conflict.negative, 0.6, 'hot', pct(ans.conflict.negative)) + bar('expected', ans.conflict.expected, 0.6, '', pct(ans.conflict.expected)) +
         bar('calm pairs', ans.calm.negative, 0.6, 'calm', pct(ans.calm.negative)) + bar('expected', ans.calm.expected, 0.6, '', pct(ans.calm.expected)) + '</div>' +
         '<p>When we take the usual hostility of each target into account, a hostile answer is <span class="num hot">' + ans.odds_ratio.toFixed(1) + '</span> times more likely in a conflict than in a calm pair' + fn(5) + '.</p>' +
-        so('So the targets that answer do react to the attack. However, they are a minority, and most conflicts go only one way.'),
+        so('The targets that answer do react to the attack. However, they are a minority, and most conflicts go only one way.'),
       camera: mapAll, base: { dots: 0.5 }, pairs: (p) => (p.conflict ? null : false),
       overlay(a) {
         arrows(answered.filter((p) => !p.back_k).map((p) => [p.b, p.a]), C.calm, 0.45 * a, 1.0, { head: 4 });
@@ -1121,7 +1121,7 @@
 '<h2>Do conflicts last?</h2><p>To see if conflicts last, we split the data in two. This is the same plot as before, but only with the links from 2014 and 2015. We show the pairs that we could classify both before and after 1 January 2016. Conflicts are red and calm pairs are blue.</p>',
       '<h2>' + pct(stay / wasConf) + ' of conflicts are still there two years later</h2>' +
         '<p>Now each pair moves to where it is in 2016 and 2017. Of the ' + wasConf + ' pairs that were conflicts, <span class="num hot">' + stay + '</span> are still conflicts. Of the ' + wasCalm + ' calm pairs, only ' + P.calm_conflict + ' became a conflict.</p>' +
-        so('So a conflict is very stable. When a community is hostile to another one it stays like that for years, and it does not matter if the target answers.') +
+        so('This shows that a conflict is very stable. When a community is hostile to another one it stays like that for years, and it does not matter if the target answers.') +
         '<div class="step-actions"><button type="button" class="step-btn" data-replay="last-1">↻ Replay</button></div>'];
     lastText.forEach((html, beat) => S({ id: 'last-' + beat, html, scene: last, beat,
       overlay: (a) => last.draw(last.t, a), camera: mapAll, layout: PLANE, curve: () => 0, base: { dots: 0.1 }, pairs: () => false }));
@@ -1142,7 +1142,7 @@
         '<p>Every triangle moves to its type. The dark lines show how many we would expect by chance, in random networks where each community attacks and is attacked as much as in reality.</p>' +
         '<p>We find <span class="num">' + B.observed[1] + '</span> triangles where a friend of a friend is an enemy. By chance we would expect ' + Math.round(B.strict[1]) + ', so we see only ' + pct(ratio(1)) + ' of them.</p>' +
         '<p>The saying that the enemy of my enemy is my friend is also a bit more common than expected, with ' + B.observed[2] + ' triangles compared to ' + Math.round(B.strict[2]) + '. Triangles of three enemies are about as common as by chance.</p>' +
-        so('So communities avoid fighting with the friends of their friends. We got the same result with every random network and every definition of conflict that we tried' + fn(6) + '. Conflicts happen between groups of friends, and rarely inside one.'),
+        so('Communities seem to avoid fighting with the friends of their friends. We got the same result with every random network and every definition of conflict that we tried' + fn(6) + '. Conflicts happen between groups of friends, and rarely inside one.'),
       duration: 2400, camera: mapAll, base: { dots: 0.15 }, pairs: () => null,
       overlay: units({
         padL: 16, padB: 16,
@@ -1202,7 +1202,7 @@
         '<p>Then we looked at what really happened in 2016 and 2017. Of the ' + F.top_new + ' new pairs that the model was most sure about, <span class="num hot">' + Math.round(F.top_new_hits * F.top_new) + '</span> became conflicts, in red. Among all new pairs only ' + pct(F.new_base) + ' do.</p>' +
         '<p>Over all pairs the model has an AUC of ' + F.auc.Everything.toFixed(2) + '. Conflicts are rare, so we also looked at the average precision. It is ' + dec(F.average_precision) + ', and a random guess would get ' + dec(F.base_rate) + '.</p>' +
         '<p>Most of this comes from knowing the sender and the target, which alone give an AUC of ' + F.auc['Sender and target'].toFixed(2) + '. What counts the most is how hostile the sender already was with everybody else.</p>' +
-        so('So we can see a conflict coming two years ahead, mostly by knowing who the sender is. A prediction does not tell us the cause, but it confirms that the regularity is in the sender.'),
+        so('This means that we can see a conflict coming two years ahead, mostly by knowing who the sender is. A prediction does not tell us the cause, but it confirms that the regularity is in the sender.'),
       camera: mapAll, base: { dots: 0.5 }, pairs: () => false,
       overlay(a) {
         lines(fpairs.map((p) => [p.a, p.b]), C.neutral, 0.05 * a, 0.5);
