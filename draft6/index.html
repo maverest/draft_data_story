@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bad Blood — Conflicts Between Reddit Communities</title>
+<meta name="description" content="Conflicts between Reddit communities: what counts as a conflict, what conflicts are about, whether rivals are alike, whether targets fight back and how conflicts shape the network.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Libre+Franklin:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css?v=60">
+</head>
+<body>
+
+<!-- Classic Reddit Sky Header + Flush Chapter Tabs -->
+<header class="r-header" id="top-header">
+  <div class="r-header-inner">
+    <a class="r-brand" href="#top">
+      <span class="r-snoo-dot" aria-hidden="true">r/</span>
+      <span class="r-title"><span>r/</span>BadBlood</span>
+    </a>
+    <nav class="r-nav-wrap" aria-label="Story chapters">
+      <ul class="r-tabs" id="nav-tabs">
+        <li><a href="#conflict" data-sec="conflict" class="active">the rule</a></li>
+        <li><a href="#topics" data-sec="topics">the themes</a></li>
+        <li><a href="#attackers" data-sec="attackers">the senders</a></li>
+        <li><a href="#targets" data-sec="targets">the targets</a></li>
+        <li><a href="#pattern" data-sec="pattern">the pattern</a></li>
+        <li><a href="#explore" data-sec="explore">explore</a></li>
+        <li><a href="#methods" data-sec="methods">methods</a></li>
+      </ul>
+      <button type="button" class="r-notes-btn" id="open-notes-btn" aria-haspopup="dialog">notes</button>
+    </nav>
+  </div>
+</header>
+
+<!-- Shared Canvas Host (docks cleanly into whichever exhibit or explorer is in view) -->
+<div class="canvas-host" id="canvas-host" hidden>
+  <canvas id="map" aria-label="Interactive visualization of Reddit communities and conflicts"></canvas>
+  <div class="stage-post" id="stage-post" hidden></div>
+  <div class="tip" id="tip" hidden></div>
+  <aside class="inspector" id="inspector" hidden></aside>
+  <p class="loading" id="loading">Loading the network…</p>
+</div>
+
+<!-- Clean Single-Column Editorial Hero -->
+<section class="col hero" id="top">
+  <h1>Bad Blood</h1>
+  <p class="hero-lead">Some Reddit communities fight with each other for years. We followed <span data-s="links" data-f="int">858,488</span> hyperlinks across <span data-s="analysis_set" data-f="int"></span> active subreddits to find out what these conflicts are about, who starts them, who receives them, and whether they follow a pattern.</p>
+  <div class="hero-byline">
+    <span>EPFL CS-401 Applied Data Analysis</span>
+    <span>SNAP Reddit Network (2014–2017)</span>
+    <span><b class="hot-ink" data-s="conflicts" data-f="int"></b> conflicts · <b class="calm-ink" data-s="calm" data-f="int"></b> calm pairs</span>
+  </div>
+  <div id="story-hook"></div>
+</section>
+
+<main id="story">
+  <section class="col chapter-prose" id="conflict" data-nav="conflict">
+    <h2>What counts as a conflict?</h2>
+    <p class="prose">Reddit is made of thousands of communities called <em>subreddits</em>. Our data is the <strong>Stanford SNAP Reddit Hyperlink Network</strong>, with <span data-s="links" data-f="int"></span> posts from January 2014 to April 2017 in which one subreddit links to another. Most communities send very few links, so we keep the <span data-s="analysis_set" data-f="int"></span> that sent at least 50, write in English and are not bots or communities that only report on others<a class="fn-ref" href="#note-data" data-note="note-data">[data]</a>.</p>
+    <p class="prose">Some of these links are hostile, which means that the post attacks or criticises the community it links to. Before we ask who fights and why, we need a rule that separates a lasting conflict from a few angry posts. We build it with one pair as an example, and we come back to this pair at the end.</p>
+  </section>
+
+  <section class="exhibit" data-exhibit="conflict" data-nav="conflict">
+    <div class="exhibit-bar">
+      <div class="exhibit-bar-in">
+        <span class="ex-bar-title">1 · The rule</span>
+        <span class="ex-step-count">1 / 7</span>
+      </div>
+    </div>
+    <div class="exhibit-body">
+      <div class="exhibit-steps"></div>
+      <div class="exhibit-sticky"><div class="canvas-slot"></div></div>
+    </div>
+  </section>
+
+  <section class="col chapter-prose" id="topics" data-nav="topics">
+    <h2>What are the conflicts about?</h2>
+    <p class="prose">The rule gives us <span data-s="conflicts" data-f="int"></span> conflicts. The first thing we want to know is what they are about, so we read the titles of their hostile posts.</p>
+  </section>
+
+  <section class="exhibit" data-exhibit="topics" data-nav="topics">
+    <div class="exhibit-bar">
+      <div class="exhibit-bar-in">
+        <span class="ex-bar-title">2 · The themes</span>
+        <span class="ex-step-count">1 / 2</span>
+      </div>
+    </div>
+    <div class="exhibit-body">
+      <div class="exhibit-steps"></div>
+      <div class="exhibit-sticky"><div class="canvas-slot"></div></div>
+    </div>
+  </section>
+
+  <section class="col chapter-prose" id="attackers" data-nav="attackers">
+    <h2>Who starts the conflicts?</h2>
+    <p class="prose">If conflicts are about identity, a natural guess is that they happen between neighbours that compete for the same people. This idea is known as the narcissism of small differences, and it says that the worst rivals are the most similar groups.</p>
+    <p class="prose">To test it, we measure how alike two communities are in two ways. Social similarity tells us whether they share users, and style similarity tells us whether they write in the same way<a class="fn-ref" href="#note-4" data-note="note-4">[4]</a>.</p>
+  </section>
+
+  <section class="exhibit" data-exhibit="attackers" data-nav="attackers">
+    <div class="exhibit-bar">
+      <div class="exhibit-bar-in">
+        <span class="ex-bar-title">3 · The senders</span>
+        <span class="ex-step-count">1 / 8</span>
+      </div>
+    </div>
+    <div class="exhibit-body">
+      <div class="exhibit-steps"></div>
+      <div class="exhibit-sticky"><div class="canvas-slot"></div></div>
+    </div>
+  </section>
+
+  <section class="col chapter-prose" id="targets" data-nav="targets">
+    <h2>Who do they attack, and does the target answer?</h2>
+    <p class="prose">Conflicts start in a small group of related communities. We now look at the other end of the arrow, at the communities that receive the hostility and at what they do about it.</p>
+  </section>
+
+  <section class="exhibit" data-exhibit="targets" data-nav="targets">
+    <div class="exhibit-bar">
+      <div class="exhibit-bar-in">
+        <span class="ex-bar-title">4 · The targets</span>
+        <span class="ex-step-count">1 / 8</span>
+      </div>
+    </div>
+    <div class="exhibit-body">
+      <div class="exhibit-steps"></div>
+      <div class="exhibit-sticky"><div class="canvas-slot"></div></div>
+    </div>
+  </section>
+
+  <section class="col chapter-prose" id="pattern" data-nav="pattern">
+    <h2>Do conflicts follow a pattern?</h2>
+    <p class="prose">A conflict goes mostly one way and it lasts. Our last question is whether conflicts are isolated events or whether they follow the structure of the network, and whether this structure is regular enough to predict new ones.</p>
+  </section>
+
+  <section class="exhibit" data-exhibit="pattern" data-nav="pattern">
+    <div class="exhibit-bar">
+      <div class="exhibit-bar-in">
+        <span class="ex-bar-title">5 · The pattern</span>
+        <span class="ex-step-count">1 / 5</span>
+      </div>
+    </div>
+    <div class="exhibit-body">
+      <div class="exhibit-steps"></div>
+      <div class="exhibit-sticky"><div class="canvas-slot"></div></div>
+    </div>
+  </section>
+
+  <section class="col chapter-prose" id="summary" data-nav="pattern">
+    <h2>What we learned</h2>
+    <div id="summary-body"></div>
+  </section>
+
+  <!-- ==================== STANDALONE EXPLORER ==================== -->
+  <section class="explore-section" id="explore" data-nav="explore">
+    <div class="col">
+      <h2>Explore the network yourself</h2>
+      <p class="prose">Hover or tap any community to highlight its conflicts, and click it for details and real SNAP posts. Drag to pan, and use the buttons or <code>Ctrl + scroll</code> to zoom.</p>
+    </div>
+    <div class="explore-wrap">
+      <div class="explore-shell">
+        <div class="explore-toolbar">
+          <div class="seg" role="group" aria-label="View mode">
+            <button type="button" id="v-map" aria-pressed="true">User map</button>
+            <button type="button" id="v-temper" aria-pressed="false">Negativity plot</button>
+          </div>
+          <input class="exp-search" id="search" list="names" placeholder="find a subreddit (e.g. libertarian)" aria-label="Find a subreddit" autocomplete="off">
+          <datalist id="names"></datalist>
+          <div class="row-inline">
+            <button class="btn" id="zin" type="button">Zoom in</button>
+            <button class="btn" id="zout" type="button">Zoom out</button>
+            <button class="btn" id="zfit" type="button">Reset</button>
+          </div>
+        </div>
+        <div class="explore-chips" aria-label="Suggested communities">
+          <span class="exp-chips-lbl">Jump to:</span>
+          <button type="button" class="exp-chip" data-jump-sub="enoughlibertarianspam">r/enoughlibertarianspam</button>
+          <button type="button" class="exp-chip" data-jump-sub="the_donald">r/the_donald</button>
+          <button type="button" class="exp-chip" data-jump-sub="kotakuinaction">r/kotakuinaction</button>
+          <button type="button" class="exp-chip" data-jump-sub="shitamericanssay">r/shitamericanssay</button>
+          <button type="button" class="exp-chip" data-jump-sub="askreddit">r/askreddit</button>
+        </div>
+        <div class="explore-stage canvas-slot" id="explore-stage"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== METHODS APPENDIX ==================== -->
+  <section class="col methods" id="methods" data-nav="methods">
+    <h2>Methods and limits</h2>
+    <dl>
+      <dt>Data</dt>
+      <dd>SNAP Reddit Hyperlink Network (Kumar et al., 2018), <span data-s="links" data-f="int"></span> links from January 2014 to April 2017. Our analysis set has the <span data-s="analysis_set" data-f="int"></span> communities that sent at least 50 links, write in English, have an embedding and are not meta or bot communities.</dd>
+      <dt>New data collected</dt>
+      <dd>Because SNAP only ships post IDs and 86 text features (not post text or community metadata), we augmented it with two external archives. First, we fetched original Reddit post titles and bodies from the <strong>Arctic Shift</strong> archive for all <strong>34,261</strong> negative links sent by active communities (plus up to 25 posts per community to cross-check our English filter with <code>py3langid</code>, reaching <strong>96%</strong> agreement). Second, we gathered public subreddit descriptions and link summaries for all <strong>2,518</strong> active communities—and a period-matched historical set of <strong>51,308</strong> communities (<strong>26,211</strong> from 2014–2017 <strong>Wayback Machine</strong> snapshots) used as a temporal robustness check.</dd>
+      <dt>Conflict</dt>
+      <dd>Beta-binomial model on hostile links (SNAP negative links labelled as attack or criticism) with a prior centred on the usual share of hostile links (<span data-s="reference" data-f="pct1"></span>) and a weight of <span data-s="prior_weight" data-f="dec1"></span> links estimated by maximum likelihood. A pair is a conflict if its 90% interval is above 1.75 times the usual share (<span data-s="threshold" data-f="pct1"></span>), and calm if it is below.</dd>
+      <dt>LLM labelling &amp; human validation</dt>
+      <dd>
+        <p>SNAP's negative sentiment flag captures negative tone (such as sad news), not hostility toward the linked community. Using an explicit rubric, we labelled all <strong>34,261</strong> negative links (4 stance classes) and <strong>2,518</strong> active communities (6 functional types and 15 domains) with <strong>Claude Haiku</strong> via the Batch API. Over one in three SNAP "negative" links (<strong>38.3%</strong>) turned out to be neutral referrals or unrelated negativity rather than hostility.</p>
+        <p>To audit these labels, all <strong>5</strong> team members blindly hand-labelled a random sample of <strong>120</strong> negative links and <strong>100</strong> communities using the exact same rubric—88 items per person, with every item independently labelled by two annotators (<strong>440</strong> hand labels total). On both binary decisions used in our analysis, Haiku agreed with our hand labels slightly more often than two of us agreed with each other.</p>
+
+        <div class="methods-audit" aria-label="Summary of collected labels and human validation">
+          <div class="audit-grid">
+            <div class="audit-panel">
+              <div class="audit-head">
+                <span>Collected link stance labels</span>
+                <b>34,261 links</b>
+              </div>
+              <div class="audit-stack" role="img" aria-label="61.7% hostile (41.7% criticism, 19.9% attack) and 38.3% neutral (35.0% referral, 3.3% other)">
+                <span class="seg-hot" style="width:19.9%" title="Attack: 6,828 (19.9%)"></span>
+                <span class="seg-hot-2" style="width:41.7%" title="Criticism: 14,302 (41.7%)"></span>
+                <span class="seg-calm" style="width:35.0%" title="Referral: 11,979 (35.0%)"></span>
+                <span class="seg-muted" style="width:3.4%" title="Other / unavailable: 1,152 (3.4%)"></span>
+              </div>
+              <ul class="audit-legend">
+                <li><i class="seg-hot"></i><span><b>Hostile — attack</b></span><code>6,828 (19.9%)</code></li>
+                <li><i class="seg-hot-2"></i><span><b>Hostile — criticism</b></span><code>14,302 (41.7%)</code></li>
+                <li><i class="seg-calm"></i><span>Neutral — referral</span><code>11,979 (35.0%)</code></li>
+                <li><i class="seg-muted"></i><span>Neutral — other / unavail.</span><code>1,152 (3.4%)</code></li>
+              </ul>
+            </div>
+
+            <div class="audit-panel">
+              <div class="audit-head">
+                <span>Collected community types</span>
+                <b>2,518 communities</b>
+              </div>
+              <div class="audit-stack" role="img" aria-label="79.6% regular, 8.5% meta or bot excluded, 4.8% parody, 3.7% opposition, 3.5% support">
+                <span class="seg-calm" style="width:79.6%" title="Regular: 2,005 (79.6%)"></span>
+                <span class="seg-hot" style="width:8.5%" title="Meta + bot (excluded): 214 (8.5%)"></span>
+                <span class="seg-flag" style="width:4.8%" title="Parody: 120 (4.8%)"></span>
+                <span class="seg-hot-2" style="width:3.7%" title="Opposition: 92 (3.7%)"></span>
+                <span class="seg-muted" style="width:3.5%" title="Support: 87 (3.5%)"></span>
+              </div>
+              <ul class="audit-legend">
+                <li><i class="seg-calm"></i><span>Regular</span><code>2,005 (79.6%)</code></li>
+                <li><i class="seg-hot"></i><span><b>Meta &amp; bot (excluded)</b></span><code>214 (8.5%)</code></li>
+                <li><i class="seg-flag"></i><span>Parody</span><code>120 (4.8%)</code></li>
+                <li><i class="seg-hot-2"></i><span>Opposition</span><code>92 (3.7%)</code></li>
+                <li><i class="seg-muted"></i><span>Support</span><code>87 (3.5%)</code></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="audit-table-wrap">
+            <div class="audit-head">
+              <span>Blind human validation audit (5 annotators, double-labelled)</span>
+              <b>440 hand labels</b>
+            </div>
+            <table class="audit-table">
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th class="num">Sample</th>
+                  <th class="num">Haiku vs. human</th>
+                  <th class="num">Human vs. human</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-primary">
+                  <td><strong>Link is hostile</strong> <span class="audit-sub">(attack or criticism)</span></td>
+                  <td class="num">120 links</td>
+                  <td class="num"><span class="audit-bar"><i class="hot" style="width:81.7%"></i></span><b>81.7%</b></td>
+                  <td class="num"><span class="audit-bar"><i style="width:73.3%"></i></span>73.3%</td>
+                </tr>
+                <tr>
+                  <td>Link 4-way stance <span class="audit-sub">(why we merged)</span></td>
+                  <td class="num">120 links</td>
+                  <td class="num"><span class="audit-bar"><i class="hot" style="width:65.0%"></i></span>65.0%</td>
+                  <td class="num"><span class="audit-bar"><i style="width:58.3%"></i></span>58.3%</td>
+                </tr>
+                <tr class="is-primary">
+                  <td><strong>Community is meta or bot</strong></td>
+                  <td class="num">100 comms</td>
+                  <td class="num"><span class="audit-bar"><i class="hot" style="width:93.0%"></i></span><b>93.0%</b></td>
+                  <td class="num"><span class="audit-bar"><i style="width:90.0%"></i></span>90.0%</td>
+                </tr>
+                <tr>
+                  <td>Community 6-way type</td>
+                  <td class="num">100 comms</td>
+                  <td class="num"><span class="audit-bar"><i class="hot" style="width:85.5%"></i></span>85.5%</td>
+                  <td class="num"><span class="audit-bar"><i style="width:80.0%"></i></span>80.0%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </dd>
+      <dt>Label noise</dt>
+      <dd id="noise-note"></dd>
+      <dt>Themes and words</dt>
+      <dd>TF-IDF on the titles of the hostile posts, with one document per conflict, and NMF. Log-odds ratio with an informative Dirichlet prior for the words (Monroe, Colaresi and Quinn, 2008). <span id="topic-note"></span></dd>
+      <dt>Similarity</dt>
+      <dd>Social similarity is the cosine of the SNAP user embeddings, scaled to length 1 and centred. Style similarity is the cosine of the mean text features of each community, without the emotion features and without the posts that link to the other community. Linear regressions with errors clustered by sender, with and without sender fixed effects. For the aggressive communities, permutation tests against 1,000 random groups with the same activity, on all their pairs. <span id="unlinked-note"></span></dd>
+      <dt>Sender and target</dt>
+      <dd>Ridge regression of the log-odds of the hostile share of each pair with at least 10 links on one indicator per sender, per target, or both, with 5-fold cross-validation. PageRank on the directed network of links.</dd>
+      <dt>Answers</dt>
+      <dd>Expected hostile answers from the usual hostile share of each target. Binomial GLM with errors clustered by target. Wilcoxon signed-rank test for the two halves of a conflict, and the conflict rule applied separately before and after 2016 for persistence.</dd>
+      <dt>Triangles</dt>
+      <dd>Signed network of the decided pairs, compared with random networks drawn from a logistic regression with one effect per sender and per target (1,000 draws, three penalties, we report the strictest). For the triangles of conflicts, a configuration model (500 draws) and degree-preserving swaps restricted to pairs that link to each other (500 draws).</dd>
+      <dt>Forecast</dt>
+      <dd>Logistic regression on features from the links before 2016, with labels from the conflict rule on the links after. 5-fold cross-validation grouped by sender, and bootstrap intervals for the AUC. Gradient boosting gives the same result.</dd>
+      <dt>Other definitions of conflict</dt>
+      <dd>We repeated the main tests with a looser and a stricter definition, and the results hold.<div id="defs-table"></div></dd>
+      <dt>Multiple testing</dt>
+      <dd>We test many hypotheses, so some could be significant by chance. The table gives every test of the story with its p-value after the Holm correction. We only state as results the ones that hold, and we call the others hints.<div id="tests-table"></div></dd>
+      <dt>What we could not show</dt>
+      <dd id="weak-results"></dd>
+    </dl>
+    <p class="limits"><strong>Limits.</strong> Our data is observational, so we describe associations and we cannot say what causes a conflict. The hostile label comes from a language model. It agrees with our hand labels as often as we agree with each other, but only for the split between hostile and neutral, so we do not separate attacks from criticism. Most pairs have too few links to be classified and we leave them out, which means that we study sustained relations between active communities. We also leave out the communities that report on others, such as r/subredditdrama, because their negative links are mostly about a fight somewhere else. Finally, we measure similarity over the whole period, so we cannot tell whether communities were different before the conflict or became different because of it.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>CS-401 Applied Data Analysis, EPFL, 2026 · Group 21 · Data: Stanford SNAP Reddit Hyperlink Network (2014–2017)</span>
+</footer>
+
+<!-- Single Unified Technical Notes Slide-Over Drawer -->
+<div class="notes-backdrop" id="notes-backdrop" hidden></div>
+<aside class="notes-drawer" id="notes-drawer" role="dialog" aria-modal="true" aria-label="Technical Notes" hidden>
+  <div class="notes-head">
+    <span>Technical Notes</span>
+    <button type="button" class="notes-close" id="notes-close" aria-label="Close technical notes">×</button>
+  </div>
+  <div class="notes-list" id="notes-list">
+    <div class="note-entry" id="note-data">
+      <div class="note-entry-head"><span>[data]</span>SNAP dataset &amp; filtering funnel</div>
+      <p>Starting from <code>55,863</code> source communities (<code>858,488</code> links, median <code>2</code> links sent), we filter to <code>2,518</code> with ≥ 50 outgoing links → <code>2,349</code> English-speaking (LIWC function-word share ≥ 0.15) → <code>2,327</code> with SNAP user embeddings → <code>2,142</code> excluding meta/bot aggregators → <code>2,135</code> with labelled negative links (<code>298,117</code> links, <code>5.9%</code> hostile).</p>
+    </div>
+    <div class="note-entry" id="note-1">
+      <div class="note-entry-head"><span>[1]</span>Beta-binomial conflict model</div>
+      <p>Prior mean is centred on the global hostile-link share (<code data-s="reference" data-f="pct1"></code>) with maximum-likelihood weight <code data-s="prior_weight" data-f="dec1"></code> links. A directed pair is classified as a <b>conflict</b> when the lower bound of its 90% posterior interval exceeds <code>1.75×</code> the usual share (<code data-s="threshold" data-f="pct1"></code>), and <b>calm</b> when its upper bound stays below.</p>
+    </div>
+    <div class="note-entry" id="note-2">
+      <div class="note-entry-head"><span>[2]</span>Can we trust the LLM labels?</div>
+      <p>We wrote the rules that say when a negative post is hostile, and Claude Haiku applied them to the <code>34,261</code> negative links. To check it, the five of us labelled a random sample of <code>120</code> links by hand, without seeing the label of Haiku. Every link was labelled by two of us.</p>
+      <p>Haiku gives the same label as us for <code>81.7%</code> of the links. Two of us give the same label for <code>73.3%</code>. So Haiku agrees with us at least as often as we agree with each other.</p>
+      <p id="noise-note-2"></p>
+    </div>
+    <div class="note-entry" id="note-3">
+      <div class="note-entry-head"><span>[3]</span>Themes and words</div>
+      <p>Themes use TF-IDF and NMF on the titles of the hostile posts of each conflict. Typical words use the log-odds ratio with an informative Dirichlet prior (Monroe et al., 2008).</p>
+    </div>
+    <div class="note-entry" id="note-4">
+      <div class="note-entry-head"><span>[4]</span>Similarity and centrality</div>
+      <p>Social similarity is the cosine similarity of SNAP user embeddings; style similarity uses post-level linguistic features. Within-sender models use OLS with sender fixed effects and errors clustered by sender. Centrality uses directed PageRank and undirected betweenness (<code>500</code> sources).</p>
+    </div>
+    <div class="note-entry" id="note-5">
+      <div class="note-entry-head"><span>[5]</span>Answers and persistence</div>
+      <p>Expected hostile answers come from the usual hostile share of each target. Odds ratios are estimated with a Binomial GLM clustered by target; escalation uses a Wilcoxon signed-rank test, and persistence applies the conflict rule separately before and after 2016.</p>
+    </div>
+    <div class="note-entry" id="note-6">
+      <div class="note-entry-head"><span>[6]</span>Random networks and robustness</div>
+      <p>Signed triangles are tested against <code>1,000</code> draws from loose/medium/strict (C = 0.3, 1, 10) sender+target logistic nulls; conflict triangles use a configuration model (<code>500</code> draws). The main results also hold under a looser (1.5 times, 80%) and a stricter definition of conflict.</p>
+    </div>
+  </div>
+</aside>
+
+<script src="app.js?v=73"></script>
+</body>
+</html>
